@@ -370,24 +370,39 @@ export default function App() {
      LOAD PUBLISHED EXAMINATIONS
   ───────────────────────────────────────── */
 
-  async function loadExams() {
-    setLoading(true);
-    setMessage("");
 
-    const { data, error } = await supabase
-      .from("exams")
-      .select("id, title, description, duration_minutes, max_attempts")
-      .eq("is_published", true)
-      .order("created_at", { ascending: false });
+async function loadExams() {
+  setLoading(true);
+  setMessage("");
 
-    if (error) {
-      setMessage(error.message);
-    } else {
-      setExams(data || []);
-    }
+  const { data, error } = await supabase
+    .from("exams")
+    .select(`
+      id,
+      title,
+      description,
+      duration_minutes,
+      max_attempts,
+      exam_questions(count)
+    `)
+    .eq("is_published", true)
+    .order("created_at", { ascending: false });
 
-    setLoading(false);
+  if (error) {
+    console.error("Exam loading error:", error);
+    setMessage(error.message);
+  } else {
+    const formattedExams = (data || []).map((exam) => ({
+      ...exam,
+      total_questions: exam.exam_questions?.[0]?.count ?? 0,
+    }));
+
+    setExams(formattedExams);
   }
+
+  setLoading(false);
+}
+
 
 
   /* ─────────────────────────────────────────
