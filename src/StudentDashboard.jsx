@@ -356,16 +356,24 @@ const reviewData = useMemo(() => {
                         "Test your understanding and strengthen your physics concepts."}
                     </p>
 
-                    <div className="cosmic-exam-meta">
-                      <span>
-                        <Clock3 size={15} />
-                        {exam.duration_minutes} minutes
-                      </span>
-                      <span>
-                        <ClipboardList size={15} />
-                        {exam.max_attempts ?? 1} attempt(s) allowed
-                      </span>
-                    </div>
+
+<div className="cosmic-exam-meta">
+  <span>
+    <Clock3 size={15} />
+    {exam.duration_minutes} minutes
+  </span>
+
+  <span>
+    <ClipboardList size={15} />
+    {exam.total_questions ?? 0} Questions
+  </span>
+
+  <span>
+    <RefreshCw size={15} />
+    {exam.max_attempts ?? 1} attempt(s) allowed
+  </span>
+</div>
+
 
                     <button
                       className="cosmic-start-button"
